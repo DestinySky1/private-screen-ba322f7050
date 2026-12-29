@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="robots" content="noindex,nofollow,noarchive,nosnippet">
+  <meta name="referrer" content="no-referrer">
+  <meta name="theme-color" content="#0b1116">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; worker-src 'self'; style-src 'self'; connect-src 'self'; media-src 'self' blob:; img-src data:; base-uri 'none'; form-action 'none'; object-src 'none'">
+  <link rel="icon" href="data:,">
+  <title>私人放映室</title>
+  <link rel="stylesheet" href="screen.css">
+  <script defer src="player.js"></script>
+</head>
+<body>
+  <main>
+    <section id="gate" aria-labelledby="title">
+      <div class="scene" aria-hidden="true">
+        <svg viewBox="0 0 420 530" preserveAspectRatio="xMidYMid slice" width="100%" height="100%">
+          <defs>
+            <linearGradient id="sky" x2="0" y2="1">
+              <stop stop-color="#10202d"/><stop offset=".45" stop-color="#3b6570"/>
+              <stop offset=".66" stop-color="#e2a879"/><stop offset="1" stop-color="#223444"/>
+            </linearGradient>
+            <linearGradient id="sea" x2="0" y2="1">
+              <stop stop-color="#648587"/><stop offset=".4" stop-color="#254956"/><stop offset="1" stop-color="#101d29"/>
+            </linearGradient>
+            <radialGradient id="halo">
+              <stop stop-color="#ffdb97" stop-opacity=".55"/><stop offset="1" stop-color="#ffce9b" stop-opacity="0"/>
+            </radialGradient>
+            <pattern id="grain" width="230" height="230" patternUnits="userSpaceOnUse">
+              <filter id="texture"><feTurbulence type="fractalNoise" baseFrequency=".84" numOctaves="3" stitchTiles="stitch"/></filter>
+              <path d="M0 0H230V230H0Z" filter="url(#texture)" opacity=".28"/>
+            </pattern>
+          </defs>
+          <path fill="url(#sky)" d="M0 0H420V530H0Z"/>
+          <circle fill="url(#halo)" cx="217" cy="227" r="194"/>
+          <circle fill="#ffe6b7" cx="217" cy="224" r="68"/>
+          <g fill="#ffe7c4" opacity=".72">
+            <circle cx="57" cy="133" r="1.4"/><circle cx="317" cy="111" r="1.1"/>
+            <circle cx="256" cy="89" r="1.4"/><circle cx="165" cy="121" r=".9"/>
+            <circle cx="111" cy="77" r=".8"/><circle cx="385" cy="157" r=".9"/>
+            <path d="M117 155l1 5 5 1-5 1-1 5-1-5-5-1 5-1z"/>
+          </g>
+          <path fill="#547076" d="M0 189l43 30 17 14 18 4 21 25 21 6 25 16 30 5 22 11 29-15 54-9 44-25 24-6 72-54v164H0Z"/>
+          <path fill="#315361" d="M0 227l26 11 21 15 19 3 10 8 41 9 26 24 60 24 56-27 17-3 29-13 19-2 37-22 29-7 30-22v142H0Z"/>
+          <path fill="url(#sea)" d="M0 316H420V530H0Z"/>
+          <path fill="#192f3d" d="M0 262l21 9 20 4 47 27 61 16 11 4-160 14zm420-1-30 16-31 9-39 23-30 6-35 10 165 9z"/>
+          <g stroke="#ffdfa7" fill="none" stroke-linecap="round">
+            <path opacity=".85" stroke-width="2" d="M179 317h74m-63 4h40m8 0h18m-80 4h47m-31 4h52m-44 4h28m5 0h10m-65 6h34m8 0h14"/>
+            <path opacity=".55" stroke-width="2" d="M184 346h59m9 0h6m-57 6h29m-67 8h15m18 0h49m-68 10h36m11 0h23m-47 12h38m-59 9h35m9 0h9"/>
+            <path opacity=".3" stroke-width="2" d="M187 404h14m11 0h41m-64 16h34m1 14h23m-73 22h36m10 22h17"/>
+          </g>
+          <path fill="#112532" d="M0 317l35 8 21 15 37 5 38 11 26 4-157 22zm420 4-39 9-24 12-72 9-23 6 158 18z"/>
+          <path fill="#0b1824" d="M0 362l42 11 23 17 16 2 13 15 51 22 22 5-55 4L0 490zm420 19-54 16-41 29-40 12-22 19 66 14 91 35z"/>
+          <path fill="#09141e" d="M0 444l44 17 29 3 57 20 28 15 74 17 80-28 63-12 45-23v77H0Z"/>
+          <path fill="url(#grain)" d="M0 0H420V530H0Z" opacity=".62"/>
+        </svg>
+      </div>
+      <div class="entry">
+        <div class="brand"><svg viewBox="0 0 24 24"><rect x="2" y="4.5" width="20" height="15" rx="4"/><path d="M10 9l5 3-5 3z"/></svg>私人放映室</div>
+        <h1 id="title">输入观看密码</h1>
+        <p class="hint">视频将在此设备上解密，密码不会上传。</p>
+        <form id="unlock" autocomplete="off">
+          <div class="input-wrap">
+            <input id="pass" type="password" autocomplete="off" spellcheck="false" autocorrect="off" autocapitalize="none" aria-label="观看密码" placeholder="粘贴或输入密码" maxlength="80" required>
+            <button id="reveal" type="button" aria-label="显示密码" aria-pressed="false">
+              <svg viewBox="0 0 24 24"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/><path id="slash" d="M4 3l16 18"/></svg>
+            </button>
+          </div>
+          <button id="submit" class="primary" type="submit" disabled>
+            <svg viewBox="0 0 24 24"><path d="M6 4.8a1 1 0 0 1 1.5-.9L20 11.1a1 1 0 0 1 0 1.8L7.5 20.1a1 1 0 0 1-1.5-.9Z"/></svg>
+            <span id="caption">解锁播放</span>
+          </button>
+          <p id="notice" aria-live="polite" role="status"></p>
+        </form>
+        <noscript>请在浏览器中启用 JavaScript，再重新打开本页。</noscript>
+      </div>
+    </section>
+    <section id="theater" hidden aria-label="播放视频">
+      <header>
+        <div class="brand"><svg viewBox="0 0 24 24"><rect x="2" y="4.5" width="20" height="15" rx="4"/><path d="M10 9l5 3-5 3z"/></svg>私人放映室</div>
+        <button id="relock" type="button"><svg viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3M12 14v3"/></svg>锁定</button>
+      </header>
+      <div id="stage">
+        <video id="film" controls playsinline disablepictureinpicture controlslist="nodownload noremoteplayback" preload="metadata" aria-label="私密视频"></video>
+        <div id="progress" role="status" aria-live="polite" hidden></div>
+      </div>
+      <div class="actions">
+        <p id="status" aria-live="polite"></p>
+        <button id="retry" type="button" hidden>重试</button>
+        <button id="compat" type="button">兼容播放</button>
+      </div>
+    </section>
+  </main>
+</body>
+</html>
